@@ -1,0 +1,18 @@
+%C - QnxRadarFuser QNX Neutrino 8.0 Deterministic Sensor Fusion & ASIL-D Voter
+
+Usage:
+  radarfuser_qnx [--prio-ceiling] [max_cycles]
+
+Options:
+  --prio-ceiling   Use PTHREAD_PRIO_PROTECT (ceiling PRI 32) instead of
+                   default PTHREAD_PRIO_INHERIT on the actuator command mutex.
+  max_cycles       Number of 10ms (100Hz) CLOCK_MONOTONIC pulse cycles to run
+                   before clean shutdown (default: 200).
+
+Shared Memory:
+  /dev/shmem/qnx_radarfuser_ring   Lockless double-buffered Radar/LiDAR/Vision ring
+
+Scheduling & Priorities:
+  PRI 24   Sensor ingest producer (devc-can / io-sock UDP LiDAR)
+  PRI 30   100Hz 2-of-3 ASIL-D plausibility voter (SIGEV_PULSE + MsgReceivePulse)
+  PRI 32   AEB hydraulic actuator bridge
